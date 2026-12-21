@@ -12,9 +12,10 @@ the even integers (0 and negative evens included, odds ignored).
 `/input`, decides each token's parity from its last digit so odd tokens —
 including 1,000-digit ones — are never parsed, parses only the even
 tokens with Python's exact big integers, and writes the sum plus a line
-feed to the matching file in `/output`. Repeated even values are
-counted once and multiplied by their frequency, so repeat-heavy lines
-stay cheap. Local `MAKEFUN_INPUT_DIR` / `MAKEFUN_OUTPUT_DIR` environment
+feed to the matching file in `/output`. (Counting repeated values in a
+dict was benchmarked and dropped: hashing every token cost more than
+parsing the small integers it saved.) Local `MAKEFUN_INPUT_DIR` /
+`MAKEFUN_OUTPUT_DIR` environment
 variables override the grader directories for testing.
 
 ## Run it
